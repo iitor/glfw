@@ -1,6 +1,7 @@
 project "GLFW"
     kind "StaticLib"
     language "C"
+    staticruntime "on"
     
 	targetdir ("bin/" .. outputdir .. "/%{prj.name}")
     objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
@@ -21,7 +22,6 @@ project "GLFW"
 	filter "system:windows"
         buildoptions { "/std:c11" }
         systemversion "latest"
-        staticruntime "Off"
         
         files
         {
@@ -43,10 +43,10 @@ project "GLFW"
 		}
 		
 	filter "configurations:Debug"
-		symbols "On"
+		symbols "on"
 
 	filter "configurations:Release"
-		optimize "On"
+		optimize "on"
 
 	filter "configurations:Dist"
-		optimize "On"
+		optimize "on"
