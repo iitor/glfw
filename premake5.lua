@@ -46,7 +46,6 @@ project "GLFW"
         }
     
     filter "system:windows"
-        buildoptions { "/std:c11" }
         systemversion "latest"
         
         files
